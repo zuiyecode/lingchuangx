@@ -97,8 +97,7 @@ lingchuangx/
 │   ├── watermark_remove.js  # 去水印
 │   └── home/                # 首页资源图
 ├── runtime/                 # 运行时文件（API Key、模型缓存、日志）——不进 Git
-├── uploads/                 # 用户上传图片 ——不进 Git
-└── 开发需求文档.md
+└── uploads/                 # 用户上传图片 ——不进 Git
 ```
 
 ---
