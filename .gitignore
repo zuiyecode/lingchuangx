@@ -13,5 +13,8 @@ sitemap.php
 *.log
 *.lock
 *.tmp
+*.zip
+*.tar.gz
+.user.ini
 .DS_Store
 Thumbs.db

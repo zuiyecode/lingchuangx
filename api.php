@@ -6,10 +6,23 @@ header('Content-Type: application/json; charset=utf-8');
 ob_start();
 $action = $_GET['action'] ?? '';
 try {
-    if (!in_array($action, ['capabilities','guide','balance','models','model','model-pricing','media-models','chat','media-generate','task-status','save','upload','daily-checkin','agent-chat','render-announcement','prompt-extract','resolve-video-link','video-transcript'], true)) { http_response_code(404); echo json_encode(['error'=>'unknown_action'], JSON_UNESCAPED_UNICODE); exit; }
+    if (!in_array($action, ['capabilities','guide','balance','models','model','model-pricing','media-models','chat','media-generate','task-status','save','upload','daily-checkin','agent-chat','render-announcement','version','prompt-extract','resolve-video-link','video-transcript'], true)) { http_response_code(404); echo json_encode(['error'=>'unknown_action'], JSON_UNESCAPED_UNICODE); exit; }
     if (in_array($action, ['balance','chat','media-generate','task-status','save','daily-checkin','agent-chat','prompt-extract','resolve-video-link','video-transcript'], true)) require_api_user();
     if ($action === 'upload') { if(!admin_user()) throw new InvalidArgumentException('后台登录已过期，请重新登录后再上传'); $result=handle_upload(); }
     elseif ($action === 'daily-checkin') { $result=ensure_user_checkin((int)user()['id']); if(!$result) throw new RuntimeException('签到失败，请稍后重试'); }
+    elseif ($action === 'version') {
+        header('Cache-Control: no-store');
+        $meta = [];
+        $metaFile = __DIR__ . '/runtime/update.json';
+        if (is_readable($metaFile)) { $decoded = json_decode((string)@file_get_contents($metaFile), true); if (is_array($decoded)) $meta = $decoded; }
+        $result = [
+            'version' => APP_ASSET_VERSION,
+            'published_at' => gmdate('c', (int)APP_ASSET_VERSION),
+            'notes' => isset($meta['notes']) ? text_limit((string)$meta['notes'], 120) : '',
+            'required' => !empty($meta['required']),
+            'silent' => !empty($meta['silent']),
+        ];
+    }
     elseif ($action === 'render-announcement') {
         $id = (int)($_GET['id'] ?? 0);
         $s = db()->prepare('SELECT * FROM system_announcements WHERE id=? LIMIT 1');

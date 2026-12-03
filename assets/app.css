@@ -2835,5 +2835,66 @@ body{background:radial-gradient(circle at 20% 0,rgba(139,92,246,.18),transparent
   }
 }
 
+/* ===== 提示词详情页 / 搜索 / 分页 ===== */
+.prompt-breadcrumb{display:flex;align-items:center;gap:8px;margin:0 0 18px;font-size:13px;color:#94a3b8;flex-wrap:wrap}
+.prompt-breadcrumb a{color:#a5b4fc;text-decoration:none}
+.prompt-breadcrumb a:hover{color:#c7d2fe}
+.prompt-breadcrumb em{font-style:normal;color:#e2e8f0;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prompt-detail{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;align-items:start;background:#14141b;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:26px;box-shadow:0 12px 34px rgba(0,0,0,.32)}
+.prompt-detail-cover{width:100%;border-radius:14px;overflow:hidden;background:#1a1a24}
+.prompt-detail-cover img{display:block;width:100%;height:auto;max-width:100%}
+.prompt-detail-body{min-width:0;display:flex;flex-direction:column;gap:14px}
+.prompt-detail-body h1{margin:0;font-size:26px;line-height:1.3;color:#f8fafc;font-weight:800}
+.prompt-detail-meta{margin:0;font-size:13px;color:#818cf8;font-weight:600}
+.prompt-detail-text{padding:18px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#e2e8f0;font-size:15px;line-height:1.85;word-break:break-word;white-space:pre-wrap}
+.prompt-detail-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.prompt-detail-actions .generate-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;height:42px;padding:0 22px;border:0;cursor:pointer}
+.prompt-related{margin-top:38px}
+.prompt-related h2{font-size:20px;color:#fff;margin:0 0 18px;font-weight:800}
+.prompt-search-form{display:flex;gap:10px;margin:18px 0 6px;max-width:640px}
+.prompt-search-form input[type=search]{flex:1;min-width:0;height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#19191f;color:#fff;font-size:14px;outline:0}
+.prompt-search-form input[type=search]:focus{border-color:rgba(139,92,246,.6)}
+.prompt-search-form button{height:44px;padding:0 24px;border:0;border-radius:12px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.prompt-search-form button:hover{filter:brightness(1.1)}
+.prompt-result-hint{margin:12px 0 0;font-size:13px;color:#94a3b8}
+.prompt-result-hint b{color:#c7d2fe}
+.prompt-empty{margin:26px 0;padding:44px 24px;text-align:center;border-radius:16px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);color:#94a3b8;font-size:14px}
+.prompt-empty a{color:#a5b4fc;font-weight:700}
+.prompt-pagination{display:flex;align-items:center;justify-content:center;gap:18px;margin:34px 0 6px;flex-wrap:wrap}
+.prompt-pagination a{display:inline-flex;align-items:center;height:40px;padding:0 22px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#e2e8f0;font-size:14px;font-weight:600;text-decoration:none;transition:all .2s ease}
+.prompt-pagination a:hover{background:rgba(139,92,246,.2);border-color:rgba(139,92,246,.5);color:#fff}
+.prompt-pagination span{font-size:13px;color:#94a3b8}
+.clone-home .clone-prompt-more{font-size:14px;color:#a5b4fc;font-weight:700;text-decoration:none;white-space:nowrap}
+.clone-home .clone-prompt-more:hover{color:#c7d2fe}
+
+/* 详情/搜索明亮模式适配 */
+.clone-light .prompt-breadcrumb{color:#64748b}
+.clone-light .prompt-breadcrumb a{color:#6366f1}
+.clone-light .prompt-breadcrumb em{color:#0f172a}
+.clone-light .prompt-detail{background:#fff;border:1px solid #e2e8f0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.clone-light .prompt-detail-cover{background:#f1f5f9}
+.clone-light .prompt-detail-body h1{color:#0f172a}
+.clone-light .prompt-detail-meta{color:#6366f1}
+.clone-light .prompt-detail-text{background:#f8fafc;border:1px solid #e2e8f0;color:#334155}
+.clone-light .prompt-related h2{color:#0f172a}
+.clone-light .prompt-search-form input[type=search]{background:#fff;border:1px solid #cbd5e1;color:#0f172a}
+.clone-light .prompt-result-hint{color:#64748b}
+.clone-light .prompt-empty{background:#f8fafc;border:1px dashed #cbd5e1;color:#64748b}
+.clone-light .prompt-empty a{color:#6366f1}
+.clone-light .prompt-pagination a{background:#f8fafc;border:1px solid #e2e8f0;color:#334155}
+.clone-light .prompt-pagination a:hover{background:#eef2ff;border-color:#a5b4fc;color:#4f46e5}
+.clone-light .prompt-pagination span{color:#64748b}
+.clone-light .clone-home .clone-prompt-more{color:#6366f1}
+
+@media(max-width:880px){.prompt-detail{grid-template-columns:1fr;padding:18px;gap:20px}.prompt-detail-cover{max-width:420px;margin:0 auto}.prompt-detail-body h1{font-size:22px}.prompt-search-form{max-width:100%}.clone-home .clone-prompt-more{display:inline-block;margin-top:10px}}
+
+/* 用户端一键更新提示条 */
+.app-update-bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:10px 12px 10px 18px;border-radius:999px;background:rgba(17,19,26,.96);color:#f8fafc;font-size:14px;line-height:1.4;border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 34px rgba(0,0,0,.4)}
+.app-update-bar button{flex:none;border:0;border-radius:999px;padding:7px 16px;background:#6366f1;color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s}
+.app-update-bar button:hover{background:#4f46e5}
+.app-update-bar button[disabled]{opacity:.72;cursor:default}
+.clone-light .app-update-bar{background:rgba(255,255,255,.98);color:#0f172a;border-color:rgba(15,23,42,.12);box-shadow:0 10px 30px rgba(15,23,42,.16)}
+@media(max-width:520px){.app-update-bar{left:12px;right:12px;transform:none;max-width:none;justify-content:space-between;padding:10px 12px 10px 14px;font-size:13px}}
+
 
 

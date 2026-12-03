@@ -1,11 +1,5 @@
 User-agent: *
 Allow: /
-Allow: /?page=prompts
-Allow: /?page=apps
-Allow: /?page=agents
-Allow: /sitemap.xml
-Allow: /sitemap.php
-
 Disallow: /admin.php
 Disallow: /api.php
 Disallow: /?page=login

@@ -48,12 +48,12 @@
   document.querySelectorAll('.prompt-filter').forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-filter');document.querySelectorAll('.prompt-filter').forEach(function(x){x.classList.remove('active');});b.classList.add('active');applyPromptFilter(f);});if(initialPromptType&&b.getAttribute('data-filter')===initialPromptType){document.querySelectorAll('.prompt-filter').forEach(function(x){x.classList.remove('active');});b.classList.add('active');applyPromptFilter(initialPromptType);}});
   if(initialPromptType&&!document.querySelector('.prompt-filter.active[data-filter="'+initialPromptType+'"]')) applyPromptFilter(initialPromptType);
   document.querySelectorAll('.use-prompt').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var card=b.closest('.prompt-card,.clone-work-card'),text=(b.getAttribute('data-prompt')||(card&&card.getAttribute('data-prompt'))||''),type=(b.getAttribute('data-type')||(card&&card.getAttribute('data-type'))||'image');window.location.href='/?page='+(type==='video'?'video':'image')+'&prompt='+encodeURIComponent(text);});});
-  document.querySelectorAll('.prompt-card').forEach(function(card){card.addEventListener('click',function(e){if(e.target.closest('button'))return;var text=card.getAttribute('data-prompt')||'',type=card.getAttribute('data-type')||'image';window.location.href='/?page='+(type==='video'?'video':'image')+'&prompt='+encodeURIComponent(text);});});
+  document.querySelectorAll('.prompt-card').forEach(function(card){card.addEventListener('click',function(e){if(e.target.closest('button')||e.target.closest('a'))return;var pid=card.getAttribute('data-prompt-id');if(pid){window.location.href='/?page=prompts&id='+encodeURIComponent(pid);return;}var text=card.getAttribute('data-prompt')||'',type=card.getAttribute('data-type')||'image';window.location.href='/?page='+(type==='video'?'video':'image')+'&prompt='+encodeURIComponent(text);});});
   document.querySelectorAll('.copy-prompt').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var card=b.closest('.prompt-card,.clone-work-card'),text=b.getAttribute('data-prompt')||(card&&card.getAttribute('data-prompt'))||'';if(navigator.clipboard)navigator.clipboard.writeText(text);else{var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}var orig=b.textContent;b.textContent='已复制';setTimeout(function(){b.textContent=orig;},1800);});});
   var homeModal=document.getElementById('home-prompt-modal'),homePrompt=null;
   function homeCards(){return Array.prototype.slice.call(document.querySelectorAll('[data-home-prompt-card]'));}
   function filterHomePrompts(){var active=document.querySelector('[data-home-filter].active'),type=active?active.getAttribute('data-home-filter'):'all',kw=(document.querySelector('[data-home-prompt-search]')||{}).value||'';kw=kw.trim().toLowerCase();homeCards().forEach(function(card){var text=((card.getAttribute('data-prompt-title')||'')+' '+(card.getAttribute('data-prompt')||'')).toLowerCase(),okType=type==='all'||card.getAttribute('data-prompt-type')===type,okKw=!kw||text.indexOf(kw)>=0;card.classList.toggle('is-hidden',!(okType&&okKw));});}
-  if(homeModal){var hi=homeModal.querySelector('.home-prompt-img'),thumb=homeModal.querySelector('.home-prompt-thumb'),ht=homeModal.querySelector('h3'),hp=homeModal.querySelector('p'),source=homeModal.querySelector('.home-prompt-source'),badge=homeModal.querySelector('.home-prompt-badge'),use=homeModal.querySelector('.home-prompt-use'),closeBtn=homeModal.querySelector('.home-prompt-close-btn');function closeHomePrompt(){homeModal.hidden=true;document.body.classList.remove('home-prompt-open');}function openHomePrompt(card){homePrompt={title:card.getAttribute('data-prompt-title')||'',text:card.getAttribute('data-prompt')||'',type:card.getAttribute('data-prompt-type')||'image',cover:card.getAttribute('data-prompt-cover')||''};hi.src=homePrompt.cover;hi.alt=homePrompt.title;if(thumb){thumb.src=homePrompt.cover;thumb.alt=homePrompt.title;}ht.textContent=homePrompt.title;hp.textContent=homePrompt.text;if(source)source.textContent='来自 '+(homePrompt.type==='video'?'视频':'Seedream5.0')+' 应用';if(badge)badge.textContent=homePrompt.type==='video'?'video':'Seedream5.0';homeModal.hidden=false;document.body.classList.add('home-prompt-open');}homeCards().forEach(function(card){card.addEventListener('click',function(e){if(e.target.closest('button'))return;openHomePrompt(card);});card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openHomePrompt(card);}});});homeModal.querySelector('.home-prompt-close').addEventListener('click',closeHomePrompt);if(closeBtn)closeBtn.addEventListener('click',closeHomePrompt);homeModal.addEventListener('click',function(e){if(e.target===homeModal)closeHomePrompt();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!homeModal.hidden)closeHomePrompt();});if(use)use.addEventListener('click',function(){if(!homePrompt)return;var page=homePrompt.type==='video'?'video':'image';window.location.href='/?page='+page+'&prompt='+encodeURIComponent(homePrompt.text);});document.querySelectorAll('[data-home-filter]').forEach(function(btn){btn.addEventListener('click',function(e){if(e) e.preventDefault();document.querySelectorAll('[data-home-filter]').forEach(function(x){x.classList.remove('active');});btn.classList.add('active');filterHomePrompts();});});var hs=document.querySelector('[data-home-prompt-search]');if(hs)hs.addEventListener('input',filterHomePrompts);}
+  if(homeModal){var hi=homeModal.querySelector('.home-prompt-img'),thumb=homeModal.querySelector('.home-prompt-thumb'),ht=homeModal.querySelector('h3'),hp=homeModal.querySelector('p'),source=homeModal.querySelector('.home-prompt-source'),badge=homeModal.querySelector('.home-prompt-badge'),use=homeModal.querySelector('.home-prompt-use'),closeBtn=homeModal.querySelector('.home-prompt-close-btn');function closeHomePrompt(){homeModal.hidden=true;document.body.classList.remove('home-prompt-open');}function openHomePrompt(card){homePrompt={title:card.getAttribute('data-prompt-title')||'',text:card.getAttribute('data-prompt')||'',type:card.getAttribute('data-prompt-type')||'image',cover:card.getAttribute('data-prompt-cover')||''};hi.src=homePrompt.cover;hi.onerror=function(){this.onerror=null;this.src='/assets/home/shortcut-main.png';};hi.alt=homePrompt.title;if(thumb){thumb.src=homePrompt.cover;thumb.onerror=function(){this.onerror=null;this.src='/assets/home/shortcut-main.png';};thumb.alt=homePrompt.title;}ht.textContent=homePrompt.title;hp.textContent=homePrompt.text;if(source)source.textContent='来自 '+(homePrompt.type==='video'?'视频':'Seedream5.0')+' 应用';if(badge)badge.textContent=homePrompt.type==='video'?'video':'Seedream5.0';homeModal.hidden=false;document.body.classList.add('home-prompt-open');}homeCards().forEach(function(card){card.addEventListener('click',function(e){if(e.target.closest('button'))return;openHomePrompt(card);});card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openHomePrompt(card);}});});homeModal.querySelector('.home-prompt-close').addEventListener('click',closeHomePrompt);if(closeBtn)closeBtn.addEventListener('click',closeHomePrompt);homeModal.addEventListener('click',function(e){if(e.target===homeModal)closeHomePrompt();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!homeModal.hidden)closeHomePrompt();});if(use)use.addEventListener('click',function(){if(!homePrompt)return;var page=homePrompt.type==='video'?'video':'image';window.location.href='/?page='+page+'&prompt='+encodeURIComponent(homePrompt.text);});document.querySelectorAll('[data-home-filter]').forEach(function(btn){btn.addEventListener('click',function(e){if(e) e.preventDefault();document.querySelectorAll('[data-home-filter]').forEach(function(x){x.classList.remove('active');});btn.classList.add('active');filterHomePrompts();});});var hs=document.querySelector('[data-home-prompt-search]');if(hs)hs.addEventListener('input',filterHomePrompts);}
   function findMediaUrl(value){if(!value)return '';if(typeof value==='string'&&/^https?:\/\//i.test(value))return value;if(typeof value!=='object')return '';var keys=['result_url','video_url','image_url','url','download_url','output_url'];for(var k=0;k<keys.length;k++)if(typeof value[keys[k]]==='string'&&/^https?:\/\//i.test(value[keys[k]]))return value[keys[k]];for(var p in value){var found=findMediaUrl(value[p]);if(found)return found;}return '';}
   var queryPrompt=new URLSearchParams(window.location.search).get('prompt');if(queryPrompt){var target=document.querySelector('form[data-ai-form] [name=prompt]');if(target){target.value=queryPrompt;target.focus();if(window.history&&window.history.replaceState){var cleanUrl=window.location.pathname+'?page='+(new URLSearchParams(window.location.search).get('page')||'image');window.history.replaceState({},document.title,cleanUrl);}setTimeout(function(){var form=target.closest('form');if(form&&!busy){var submit=form.querySelector('button[type=submit]');if(submit)submit.click();}},350);}} else {var savedTask=null;try{savedTask=JSON.parse(localStorage.getItem(activeTaskKey)||'null');}catch(e){}if(savedTask&&savedTask.id&&document.querySelector('form[data-ai-form="'+savedTask.type+'"]')){currentPrompt=savedTask.prompt||'';currentType=savedTask.type;busy=true;var savedButton=document.querySelector('form[data-ai-form="'+savedTask.type+'"] button[type=submit]');if(savedButton){savedButton.disabled=true;savedButton.textContent='继续生成中…';}poll(savedTask.id,savedButton,savedTask.type);}}
   document.querySelectorAll('.quick-prompts button').forEach(function(b){b.addEventListener('click',function(){var t=document.querySelector('.image-control-panel [name=prompt]');if(t)t.value=b.textContent;});});
@@ -380,23 +380,9 @@ function handleTopbarSearch(e, form){
   if(e && e.preventDefault) e.preventDefault();
   var input = document.getElementById('topbarSearchInput') || (form ? form.querySelector('input[name="q"]') : null);
   var kw = input ? input.value.trim() : '';
-  
-  var homeSearch = document.querySelector('[data-home-prompt-search]');
-  if(homeSearch){
-    // 在首页：联动首页提示词搜索框并过滤，平滑滚动至广场
-    homeSearch.value = kw;
-    var event = new Event('input', { bubbles: true });
-    homeSearch.dispatchEvent(event);
-    var promptHead = document.querySelector('.clone-prompt-head') || document.querySelector('.clone-prompt-tabs');
-    if(promptHead){
-      promptHead.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    return false;
-  } else {
-    // 非首页：跳转至首页带搜索参数
-    window.location.href = '/?q=' + encodeURIComponent(kw);
-    return false;
-  }
+  // 统一走服务端提示词搜索，便于收录与翻页
+  window.location.href = '/?page=prompts' + (kw ? '&q=' + encodeURIComponent(kw) : '');
+  return false;
 }
 
 function quickFillSearch(kw){
@@ -428,4 +414,71 @@ function openSystemAnnouncementModalDirect(){
     })
     .catch(function(){});
 }
+
+/* 用户端一键更新：检测到新版前端资源时，提示用户点击更新 */
+(function(){
+  var cur = window.__APP_VERSION__;
+  if(!cur || typeof fetch !== 'function') return;
+  var checking = false, bar = null;
+  function typing(){
+    var a = document.activeElement;
+    return !!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable));
+  }
+  function taskRunning(){
+    if(document.querySelector('.generate-btn[disabled]')) return true;
+    try { return !!localStorage.getItem('lingchuangx_active_media_task'); } catch(e){ return false; }
+  }
+  function showBar(notes, required){
+    if(!document.body) return;
+    var label = notes || '新功能已上线';
+    if(bar){ bar.querySelector('span').textContent = label; return; }
+    bar = document.createElement('div');
+    bar.className = 'app-update-bar';
+    bar.setAttribute('role', 'status');
+    var txt = document.createElement('span');
+    txt.textContent = label;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = required ? '必须更新' : '立即更新';
+    btn.addEventListener('click', function(){
+      btn.disabled = true;
+      btn.textContent = '更新中…';
+      location.reload();
+    });
+    bar.appendChild(txt);
+    bar.appendChild(btn);
+    document.body.appendChild(bar);
+  }
+  function check(){
+    if(checking || document.hidden) return;
+    checking = true;
+    fetch('/api.php?action=version', {headers:{Accept:'application/json'}, cache:'no-store'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(x){
+        var d = x && x.data ? x.data : null;
+        if(!d || !d.version) return;
+        if(String(d.version) === String(cur)){                 // 已是最新（例如另一个标签页已更新）
+          if(bar && bar.parentNode){ bar.parentNode.removeChild(bar); bar = null; }
+          return;
+        }
+        if(d.required){                                        // 强制更新：不可忽略
+          showBar(d.notes, true);
+          if(!taskRunning() && !typing()) setTimeout(function(){ if(!taskRunning() && !typing()) location.reload(); }, 5000);
+          return;
+        }
+        if(d.silent && !typing() && !taskRunning()){ location.reload(); return; }   // 静默更新
+        if(taskRunning()){ setTimeout(check, 60000); return; }                     // 有任务在跑，稍后再提示
+        showBar(d.notes, false);
+      })
+      .catch(function(){})
+      .then(function(){ checking = false; });
+  }
+  function boot(){
+    check();
+    setInterval(check, 300000);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) check(); });
+    window.addEventListener('focus', check);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
 

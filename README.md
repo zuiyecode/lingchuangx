@@ -102,6 +102,28 @@ lingchuangx/
 
 ---
 
+## 🔄 用户端一键更新
+
+前台 HTML 由 PHP 直出且带 `Cache-Control: no-store`，**新页面、新入口对用户即时生效**；会被浏览器缓存 7 天的只有 `/assets/app.js`、`/assets/app.css`。站点因此内置了「版本探测 + 一键更新」：
+
+- **版本号**：`APP_ASSET_VERSION`（`lib/bootstrap.php`）取 `app.js` / `app.css` 中较新的修改时间，**发版后自动变化**，无需人工维护；
+- **探测接口**：`GET /api.php?action=version`（公开、`no-store`）返回 `{version, published_at, notes, required, silent}`；
+- **用户端行为**（`assets/app.js`）：首次加载、每 5 分钟、切回页面、窗口聚焦时各探测一次；版本不一致时底部出现「立即更新」按钮，点击刷新即拿到最新版；正在生成任务的用户不会被强制刷新。
+
+可选配置文件 `runtime/update.json`（不进 Git；**不存在时行为与默认一致**）：
+
+```json
+{ "notes": "本次上线：xxx 功能", "required": false, "silent": false }
+```
+
+| 字段 | 作用 |
+|---|---|
+| `notes` | 提示条文案，默认「新功能已上线」，最长 120 字 |
+| `required` | 强制更新：提示条不可忽略，无任务且用户未在输入时 5 秒后自动刷新 |
+| `silent` | 静默更新：无任务且用户未在输入时直接自动刷新，不弹提示 |
+
+---
+
 ## 🚀 本地部署
 
 ### 1. 环境要求
